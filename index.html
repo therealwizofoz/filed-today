@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A terse three-desk news wire: U.S. national news, the Trump administration, and the war in Iran.">
+<meta name="description" content="A terse three-desk news wire read from the center-right: U.S. national news, the Trump administration, and the war in Iran.">
 <meta name="color-scheme" content="light dark">
 <title>Filed Today</title>
 </head>
@@ -320,6 +320,38 @@
   .src:hover { color: var(--accent); border-color: var(--accent); }
   .src::after { content: " \2197"; letter-spacing: 0; }
 
+  .srcline { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+  .lane {
+    font-family: var(--f-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    border: 1px solid var(--rule-hard);
+    color: var(--ink-3);
+    white-space: nowrap;
+  }
+
+  .lane[data-lane="right"] { border-color: var(--accent); color: var(--accent); }
+
+  .legend {
+    max-width: var(--wrap);
+    margin: 0 auto;
+    padding: 12px 24px 0;
+    font-family: var(--f-mono);
+    font-size: 10.5px;
+    line-height: 1.6;
+    letter-spacing: 0.04em;
+    color: var(--ink-3);
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .legend .key { display: inline-flex; align-items: center; gap: 7px; }
+
   .lede .hed { font-size: 23px; font-weight: 800; letter-spacing: -0.022em; }
   .lede .dek { font-size: 17px; }
 
@@ -478,6 +510,11 @@
   <input class="search" id="search" type="search" placeholder="Filter the wire…" aria-label="Filter the wire by keyword">
 </div>
 
+<div class="legend">
+  <span class="key"><span class="lane" data-lane="right">Center-right</span> Washington Examiner · Fox News · Reason · Washington Times · The Dispatch</span>
+  <span class="key"><span class="lane" data-lane="main">Mainstream</span> included only where it was the sole source for a hard fact</span>
+</div>
+
 <main class="shell">
   <div>
     <div class="wire" id="wire"></div>
@@ -505,15 +542,17 @@
     <section>
       <h2>About this wire</h2>
       <p class="note">Three standing beats — <strong>U.S. national</strong>, <strong>the Trump administration</strong>, and <strong>the war in Iran</strong>. Headline, one line, source. Rebuilt from live reporting each morning; the stamp in the masthead is the last time it was refiled.</p>
+      <p class="note" style="margin-top:12px">The feed reads from the <strong>center-right</strong>: the outlets above set what gets covered. Mainstream reporting appears only where it was the sole source for a hard fact, and is marked. Summaries stay factual either way — the lean is in the story selection, not the wording.</p>
     </section>
   </aside>
 </main>
 
 <footer class="colophon">
   <div class="colophon-inner">
-    <p>Filed.Today aggregates headlines from CNN, NPR, CBS News, NBC News, Al Jazeera, CNBC and GlobalSecurity.org. Every line links back to the original report — follow the link before relying on any item.</p>
+    <p>Filed.Today reads the news from the center-right. Story selection comes from the Washington Examiner, Fox News, Reason, the Washington Times and The Dispatch; items marked <strong>MAINSTREAM</strong> come from outlets outside that set and appear only where they were the sole source for a hard fact. Every line links back to the original report — follow the link before relying on any item.</p>
+    <p>This is a deliberately partial view. It is built to show you one side of the coverage well, not to show you all of it, and it is not a substitute for reading across the spectrum.</p>
     <p>Dated stamps come from the source's own publication date. Items stamped <strong>RECENT</strong> were on the source's front page at filing time without a confirmed date.</p>
-    <p>Summaries are compressed to one line and necessarily lose nuance. This page is a starting point for reading, not a substitute for it.</p>
+    <p>Summaries describe what the outlet reported, in plain terms. They are compressed to one line and necessarily lose nuance.</p>
   </div>
 </footer>
 
@@ -521,180 +560,233 @@
   const DESK_LABEL = { us: "U.S.", potus: "Trump", iran: "Iran war" };
 
   const ITEMS = [
-    { desk: "iran", stamp: "Aug 24", lede: true,
-      hed: "U.S. set to unveil ‘economic D-Day’ sanctions on Iran",
-      dek: "Treasury Secretary Scott Bessent is expected to announce the package today, billed by the administration as the broadest coordinated economic isolation ever attempted against a single country.",
-      src: "CNN", url: "https://www.cnn.com/2026/08/24/world/live-news/iran-war-trump" },
+    // ---------------- IRAN WAR ----------------
+    { desk: "iran", stamp: "Aug 24", lane: "right", lede: true,
+      hed: "Bessent to unveil unprecedented sanctions on Iran's economy",
+      dek: "The Treasury secretary was expected to announce the package Monday as the administration's declared “economic D-Day.”",
+      src: "Fox News", url: "https://www.foxnews.com/live-news/iran-trump-war-sanctions-hormuz-israel-august-24" },
 
-    { desk: "iran", stamp: "Aug 24",
-      hed: "Iran warns it may seize ships in the Strait of Hormuz",
-      dek: "Tehran signalled it could resume seizures of commercial vessels in response to the sanctions push, with Hormuz talks still deadlocked.",
+    { desk: "iran", stamp: "Aug 24", lane: "right",
+      hed: "Rezaei warns Iran will retaliate in a ‘seismic manner’",
+      dek: "Iran's Supreme National Security Council chief said countries backing the U.S. sanctions would be committing an “act of war” against Tehran.",
+      src: "Fox News", url: "https://www.foxnews.com/live-news/iran-trump-war-sanctions-hormuz-israel-august-24" },
+
+    { desk: "iran", stamp: "Aug 24", lane: "right",
+      hed: "Iran's rial hits a record low ahead of the sanctions announcement",
+      dek: "The currency weakened further as Tehran waited on the scope of the U.S. measures.",
+      src: "Washington Examiner", url: "https://www.washingtonexaminer.com/news/4697864/irans-rial-currency-hits-new-record-low-as-us-prepares-to-announce-more-sanctions/" },
+
+    { desk: "iran", stamp: "Aug 24", lane: "right",
+      hed: "Pezeshkian calls for a return to the memorandum of understanding",
+      dek: "Iran's president described the current standoff as “neither war nor peace” and pressed for the earlier framework.",
+      src: "Fox News", url: "https://www.foxnews.com/live-news/iran-trump-war-sanctions-hormuz-israel-august-24" },
+
+    { desk: "iran", stamp: "Aug 24", lane: "main",
+      hed: "Iran warns of Hormuz ship seizures ahead of the sanctions push",
+      dek: "Tehran signalled it could resume seizing commercial vessels in the strait.",
       src: "CNBC", url: "https://www.cnbc.com/2026/08/24/us-iran-war-trump-hormuz-bessent-economic-sanctions-.html" },
 
-    { desk: "potus", stamp: "Aug 23", lede: true,
-      hed: "Trump opens the Freedom 250 IndyCar race in Washington",
-      dek: "The street Grand Prix runs through central D.C. as part of the administration’s programme for the country’s 250th anniversary.",
-      src: "CNN", url: "https://www.cnn.com/2026/08/23/politics/live-news/trump-administration-freedom-250-race" },
+    { desk: "iran", stamp: "Aug 24", lane: "right",
+      hed: "No vessel attacks reported in Hormuz for 48 hours",
+      dek: "Shipping traffic through the strait remained well below normal despite the lull.",
+      src: "Fox News", url: "https://www.foxnews.com/live-news/iran-trump-war-sanctions-hormuz-israel-august-24" },
 
-    { desk: "iran", stamp: "Aug 23",
-      hed: "Bessent promises an ‘economic D-Day’ against Tehran",
-      dek: "The Treasury secretary threatened secondary sanctions on any country still trading with Iran, promising “the greatest coordinated economic isolation in the history of the world.”",
-      src: "CNN", url: "https://www.cnn.com/2026/08/23/world/live-news/iran-war-trump" },
+    { desk: "iran", stamp: "Aug 23", lane: "right", lede: true,
+      hed: "Bessent says the U.S. is ‘entering the endgame’ in Iran",
+      dek: "He called it “the single greatest financial offensive ever marshaled against an adversary”; Speaker Mike Johnson and Senate Majority Whip John Barrasso backed the strategy.",
+      src: "Washington Examiner", url: "https://www.washingtonexaminer.com/news/white-house/4697822/bessent-says-us-entering-endgame-iran-economic-d-day/" },
 
-    { desk: "iran", stamp: "Aug 22",
-      hed: "Tehran calls the coming sanctions a ‘declaration of war on all nations’",
-      dek: "Iranian officials argued the secondary-sanctions threat targets third countries as much as Iran itself.",
-      src: "Al Jazeera", url: "https://www.aljazeera.com/news/liveblog/2026/8/22/iran-war-live-trump-says-tehran-not-ready-to-make-right-deal-to-end-war" },
+    { desk: "iran", stamp: "Aug 23", lane: "right",
+      hed: "U.S. forces redirect 70 vessels and disable three enforcing the blockade",
+      dek: "The Navy reported the totals as it maintained the blockade of Iranian ports.",
+      src: "Fox News", url: "https://www.foxnews.com/live-news/iran-war-news-trump-israel-hormuz-august-23" },
 
-    { desk: "iran", stamp: "Aug 22",
-      hed: "Iranian military leader vows Tehran ‘will not submit’",
-      dek: "The statement came as Washington finalised the economic squeeze and Trump said Iran was not ready to make the right deal.",
-      src: "CNN", url: "https://www.cnn.com/2026/08/22/world/live-news/iran-war-trump" },
+    { desk: "iran", stamp: "Aug 23", lane: "right",
+      hed: "Iranian officials meet Pakistan's army chief as mediation continues",
+      dek: "Tehran confirmed talks with Gen. Asim Munir, who brokered the April ceasefire.",
+      src: "Fox News", url: "https://www.foxnews.com/live-news/iran-war-news-trump-israel-hormuz-august-23" },
 
-    { desk: "potus", stamp: "Aug 21", lede: true,
+    { desk: "iran", stamp: "Aug 23", lane: "right",
+      hed: "Crude slips about 1% as traders take profits before the announcement",
+      dek: "Investors sold into the run-up rather than betting on further escalation.",
+      src: "Fox News", url: "https://www.foxnews.com/live-news/iran-war-news-trump-israel-hormuz-august-23" },
+
+    { desk: "iran", stamp: "Aug 23", lane: "right",
+      hed: "Syria and Israel hold U.S.-mediated talks in Jordan",
+      dek: "The two sides discussed security arrangements following recent Israeli strikes.",
+      src: "Fox News", url: "https://www.foxnews.com/live-news/iran-war-news-trump-israel-hormuz-august-23" },
+
+    { desk: "iran", stamp: "Aug 22", lane: "main",
+      hed: "Iran attacks the sanctions as ‘extraterritorial sovereignty’",
+      dek: "Tehran's objection centres on secondary measures aimed at third countries.",
+      src: "CNBC", url: "https://www.cnbc.com/2026/08/22/iran-criticizes-us-sanctions-extraterritorial-sovereignty.html" },
+
+    { desk: "iran", stamp: "Aug 21", lane: "right",
+      hed: "Gas prices: national average rises to $4.11 a gallon",
+      dek: "Pump prices continued climbing as Hormuz traffic stayed depressed.",
+      src: "Washington Examiner", url: "https://www.washingtonexaminer.com/news/4695786/gas-prices-national-average-rises-to-4-11-per-gallon/" },
+
+    { desk: "iran", stamp: "Aug 20", lane: "right",
+      hed: "Bessent warns of historic steps to put Iran in ‘economic isolation’",
+      dek: "The first detailed preview of the secondary-sanctions strategy.",
+      src: "Washington Examiner", url: "https://www.washingtonexaminer.com/policy/foreign-policy/4687857/scott-bessent-historic-measures-iran-economic-isolation/" },
+
+    { desk: "iran", stamp: "Aug 20", lane: "right",
+      hed: "Bessent teases a ramp-up in economic warfare as strait traffic stagnates",
+      dek: "Hormuz volumes had not recovered since the blockade was reimposed in July.",
+      src: "Washington Times", url: "https://www.washingtontimes.com/news/2026/aug/20/bessent-teases-ramp-economic-warfare-iran-strait-traffic-stagnates/" },
+
+    { desk: "iran", stamp: "Recent", lane: "main",
+      hed: "U.S. and Iran keep up hostile rhetoric ahead of new sanctions",
+      dek: "Neither side signalled movement toward talks in the days before the rollout.",
+      src: "NBC News", url: "https://www.nbcnews.com/world/iran/us-iran-keep-hostile-rhetoric-ahead-new-sanctions-rcna593870" },
+
+    { desk: "iran", stamp: "Recent", lane: "right",
+      hed: "Commentary: ‘Trump Is Impotent vs. Iran’",
+      dek: "Kevin D. Williamson argues the administration's leverage over Tehran is weaker than its rhetoric suggests — a dissent from the right, not the left.",
+      src: "The Dispatch", url: "https://thedispatch.com/article/trump-iran-south-korea-china/" },
+
+    // ---------------- TRUMP ----------------
+    { desk: "potus", stamp: "Recent", lane: "right", lede: true,
+      hed: "Federal judge strikes down Rubio's 75-country visa freeze",
+      dek: "The court called the policy “Orwellian” in voiding the State Department's restrictions.",
+      src: "Fox News", url: "https://www.foxnews.com/politics/federal-judge-blasts-rubio-75-country-visa-freeze-orwellian-strikes-down-policy" },
+
+    { desk: "potus", stamp: "Recent", lane: "right",
+      hed: "Trump's SAVE America Act sidelined as the Senate takes its August exit",
+      dek: "Senators agreed unanimously to postpone consideration of the bill.",
+      src: "Fox News", url: "https://www.foxnews.com/politics/will-100-trumps-save-america-act-sidelined-senate-unanimously-agreed-august-exit" },
+
+    { desk: "potus", stamp: "Aug 24", lane: "right",
+      hed: "U.S. military kills two in a ‘lethal kinetic strike’ in the Pacific",
+      dek: "The Pentagon confirmed the operation without naming the target.",
+      src: "Washington Examiner", url: "https://www.washingtonexaminer.com/news/4697850/us-military-kills-two-in-lethal-kinetic-strike-in-pacific-ocean/" },
+
+    { desk: "potus", stamp: "Aug 24", lane: "right",
+      hed: "Hegseth's restrictions on critical press coverage reach Stars and Stripes",
+      dek: "The Defense Department's press rules now extend to the military's own newspaper.",
+      src: "Washington Examiner", url: "https://www.washingtonexaminer.com/daily-on-defense/4697875/hegseths-war-on-critical-press-coverage-hits-venerable-stars-and-stripes/" },
+
+    { desk: "potus", stamp: "Aug 23", lane: "right",
+      hed: "Speaker Johnson wants the D.C. IndyCar race made an annual event",
+      dek: "The Freedom 250 ran through central Washington as part of the 250th anniversary programme.",
+      src: "Washington Examiner", url: "https://www.washingtonexaminer.com/sports/4697668/dc-indycar-race-annual-event-mike-johnson/" },
+
+    { desk: "potus", stamp: "Aug 24", lane: "right",
+      hed: "Dr. Oz says 1 in 3 Americans leave the pharmacy empty-handed over cost",
+      dek: "The CMS administrator cited the figure in pressing the administration's drug-pricing push.",
+      src: "Washington Examiner", url: "https://www.washingtonexaminer.com/policy/healthcare/4697790/dr-oz-1-in-3-pharmacy-empty-handed-over-drug-costs/" },
+
+    { desk: "potus", stamp: "Recent", lane: "right",
+      hed: "Inside Trump's push to remake global women's health policy",
+      dek: "The administration is building out the Geneva Consensus Declaration as its framework abroad.",
+      src: "Washington Examiner", url: "https://www.washingtonexaminer.com/news/world/4696892/trump-geneva-consensus-declaration-womens-health/" },
+
+    { desk: "potus", stamp: "Aug 21", lane: "right",
+      hed: "Administration plans a new facility to house 3,000 migrant children",
+      dek: "Many children already in custody have no legal representation in immigration proceedings.",
+      src: "Reason", url: "https://reason.com/2026/08/21/trump-administration-plans-new-facility-to-house-3000-migrant-kids-many-of-them-lack-legal-representation/" },
+
+    { desk: "potus", stamp: "Aug 21", lane: "right",
+      hed: "White House weighs a $100,000 fee for international students to work",
+      dek: "The proposal would attach the charge to the Optional Practical Training programme.",
+      src: "Reason", url: "https://reason.com/2026/08/21/trump-once-promised-international-students-green-cards-now-the-government-might-charge-them-100000-to-work/" },
+
+    { desk: "potus", stamp: "Aug 21", lane: "right",
+      hed: "Deportees are being sent to countries they have never lived in",
+      dek: "Third-country removals are being used against migrants whose home nations will not take them.",
+      src: "Reason", url: "https://reason.com/2026/08/21/the-u-s-is-sending-deportees-to-countries-theyve-never-called-home/" },
+
+    { desk: "potus", stamp: "Recent", lane: "right",
+      hed: "FBI questioned ‘Sammy the Bull’ about Comey, court filing shows",
+      dek: "The filing concerns the former director's time prosecuting the Gambino family.",
+      src: "Fox News", url: "https://www.foxnews.com/politics/fbi-asked-sammy-bull-ex-gambino-mob-prosecutor-comey-knew-meaning-86-court-filing" },
+
+    { desk: "potus", stamp: "Aug 21", lane: "main",
       hed: "Supreme Court lets the $300M White House ballroom go ahead",
-      dek: "The justices stayed a lower-court injunction sought by the National Trust for Historic Preservation, which argued Congress must authorise changes to the former East Wing.",
-      src: "NPR", url: "https://www.npr.org/2026/08/21/nx-s1-5935417/supreme-court-allows-trumps-ballroom-construction-to-continue-for-now" },
+      dek: "The justices stayed a lower-court injunction sought by the National Trust for Historic Preservation.",
+      src: "CNN", url: "https://www.cnn.com/2026/08/21/politics/supreme-court-rules-on-trump-ballroom" },
 
-    { desk: "iran", stamp: "Aug 21", lede: true,
-      hed: "Iran says the pivot to economic warfare proves the U.S. failed militarily",
-      dek: "Parliament speaker Mohammad Baqer Ghalibaf said Washington “cannot handle Iran in the field of a hard military war”; Beijing separately warned that “sanctions and pressure tactics are not the solution.”",
-      src: "NPR", url: "https://www.npr.org/2026/08/21/nx-s1-5940610/iran-us-threat-economic-warfare" },
+    // ---------------- U.S. ----------------
+    { desk: "us", stamp: "Aug 23", lane: "right", lede: true,
+      hed: "Hawk Fire spreads to 10,500 acres near Reno; Nevada declares an emergency",
+      dek: "The governor issued a state of emergency as evacuation orders widened.",
+      src: "Fox News", url: "https://www.foxnews.com/us/nevada-brush-fire-spreads-10500-acres-governor-declares-state-emergency" },
 
-    { desk: "potus", stamp: "Aug 21",
-      hed: "Trump promises ‘the most crushing economic operation ever taken against any country’",
-      dek: "The Truth Social post preceded the Treasury’s sanctions rollout by three days.",
-      src: "NPR", url: "https://www.npr.org/2026/08/21/nx-s1-5940610/iran-us-threat-economic-warfare" },
+    { desk: "us", stamp: "Aug 23", lane: "main",
+      hed: "Hawk Fire was human-caused; 90,000 urged to flee",
+      dek: "Investigators identified a human ignition source as the fire pushed toward Reno's northwest suburbs.",
+      src: "CNN", url: "https://www.cnn.com/2026/08/23/us/hawk-fire-nevada-governor-emergency-reno-hnk" },
 
-    { desk: "iran", stamp: "Aug 20",
-      hed: "New U.S. sanctions hit Hezbollah as pressure on Iran widens",
-      dek: "The designations landed alongside warnings of far broader measures against Tehran’s remaining trade partners.",
-      src: "CNN", url: "https://www.cnn.com/2026/08/20/world/live-news/iran-war-trump" },
+    { desk: "us", stamp: "Recent", lane: "right",
+      hed: "Nashville hospital medication error leaves a patient paralyzed",
+      dek: "Three other patients were injured in the same drug-administration failure.",
+      src: "Fox News", url: "https://www.foxnews.com/us/nashville-hospital-medication-error-leaves-patient-paralyzed-routine-surgery-3-others-hurt" },
 
-    { desk: "iran", stamp: "Aug 18",
-      hed: "Trump says no talks are underway with Iran as UAE detects a ‘missile threat’",
-      dek: "The president ruled out active negotiations days after Gulf mediators had signalled progress.",
-      src: "CNN", url: "https://www.cnn.com/2026/08/18/world/live-news/iran-war-trump" },
+    { desk: "us", stamp: "Recent", lane: "right",
+      hed: "Connecticut officers shot and suspect killed after an attempted arrest",
+      dek: "The arrest attempt turned into a pursuit that ended in gunfire.",
+      src: "Fox News", url: "https://www.foxnews.com/us/connecticut-police-officers-shot-suspect-killed-attempted-arrest-sparks-hectic-chase" },
 
-    { desk: "iran", stamp: "Aug 16",
-      hed: "Kushner meets regional leaders as multiple Middle East conflicts continue",
-      dek: "The shuttle diplomacy ran in parallel with the official U.S. track through Pakistan, Qatar and Oman.",
-      src: "CNN", url: "https://www.cnn.com/2026/08/16/world/live-news/iran-war-trump" },
+    { desk: "us", stamp: "Aug 12", lane: "right",
+      hed: "Consumer prices rose modestly in July, easing pressure on the Fed",
+      dek: "The reading gave the central bank room ahead of its next decision.",
+      src: "Washington Times", url: "https://www.washingtontimes.com/news/2026/aug/12/consumer-prices-rose-modestly-july-easing-pressure-federal-reserve/" },
 
-    { desk: "iran", stamp: "Aug 12",
-      hed: "Oil rises as fresh attacks dent hopes of reopening Hormuz",
-      dek: "Traders had priced in a partial reopening; strikes on shipping pushed crude back up.",
-      src: "Al Jazeera", url: "https://www.aljazeera.com/economy/2026/8/12/oil-prices-rise-as-attacks-dent-hopes-for-strait-of-hormuz-reopening" },
+    { desk: "us", stamp: "Aug 24", lane: "right",
+      hed: "1 in 5 Americans still need government permission to work",
+      dek: "Occupational licensing raises costs and limits mobility without measurable safety gains, the analysis argues.",
+      src: "Reason", url: "https://reason.com/2026/08/24/1-in-5-americans-still-need-government-permission-to-work/" },
 
-    { desk: "iran", stamp: "Aug 11",
-      hed: "Hormuz deadlock leaves oil forecasts wide open",
-      dek: "Analysts said prospects for an imminent deal to reopen the strait had faded, with a wide band of price outcomes still live.",
-      src: "CNBC", url: "https://www.cnbc.com/2026/08/11/hormuz-oil-prices-us-iran.html" },
+    { desk: "us", stamp: "Aug 23", lane: "right",
+      hed: "Twenty-five years on, the post-9/11 surveillance state is still growing",
+      dek: "Authorities granted as emergency measures have become permanent fixtures.",
+      src: "Reason", url: "https://reason.com/2026/08/23/9-11-and-the-surveillance-ratchet/" },
 
-    { desk: "iran", stamp: "Aug 10",
-      hed: "Oil climbs as Iranian demands cloud the Hormuz outlook",
-      dek: "Tehran attached conditions to reopening the strait that Washington has so far rejected.",
-      src: "Al Jazeera", url: "https://www.aljazeera.com/economy/2026/8/10/oil-prices-climb-as-iranian-demands-cloud-outlook-for-strait-of-hormuz" },
+    { desk: "us", stamp: "Aug 24", lane: "right",
+      hed: "Brickbat: the spread of Flock licence-plate cameras",
+      dek: "Local automated-reader contracts continue to draw resistance from residents.",
+      src: "Reason", url: "https://reason.com/2026/08/24/brickbat-what-the-flock/" },
 
-    { desk: "iran", stamp: "Aug 4",
-      hed: "Iran continues Hormuz talks with Oman as the U.S. signals optimism",
-      dek: "The Omani channel was the most active of the three mediation tracks at the start of the month.",
-      src: "CNN", url: "https://www.cnn.com/2026/08/04/world/live-news/iran-war-trump" },
+    { desk: "us", stamp: "Aug 21", lane: "right",
+      hed: "Atlanta police settle Eric André suit and end airport drug searches",
+      dek: "The settlement halts warrantless jet-bridge stops at Hartsfield-Jackson.",
+      src: "Reason", url: "https://reason.com/2026/08/21/police-in-atlanta-settle-eric-andre-lawsuit-end-airport-drug-searches/" },
 
-    { desk: "us", stamp: "Recent", lede: true,
-      hed: "National Guard deployment in Washington enters its second year",
-      dek: "Guard members told NPR they have growing concerns about an open-ended domestic mission with no stated end date.",
-      src: "NPR", url: "https://www.npr.org/sections/national/" },
+    { desk: "us", stamp: "Aug 21", lane: "right",
+      hed: "Army Corps blocks 265 Utah homes over a small ditch",
+      dek: "Federal regulators invoked Clean Water Act authority the Supreme Court has moved to narrow.",
+      src: "Reason", url: "https://reason.com/2026/08/21/utah-needs-housing-the-army-corps-shut-down-265-new-homes-because-of-a-small-ditch/" },
 
-    { desk: "us", stamp: "Recent",
-      hed: "Thousands in northwest Indiana still without power two weeks after deadly storms",
-      dek: "The Aug. 11 storm system killed at least seven people; restoration in Gary has lagged the rest of the region.",
-      src: "NPR", url: "https://www.npr.org/sections/national/" },
+    { desk: "us", stamp: "Aug 22", lane: "right",
+      hed: "NYC delivery bill would require direct employment of last-mile workers",
+      dek: "The Mamdani-backed Delivery Protection Act would raise delivery costs, critics say.",
+      src: "Reason", url: "https://reason.com/2026/08/22/this-mamdani-backed-bill-would-kill-jobs-boost-unions-and-make-deliveries-more-expensive/" },
 
-    { desk: "us", stamp: "Recent",
-      hed: "Fast-moving Hawk Fire forces thousands to evacuate near Reno",
-      dek: "Strong winds and dry fuels drove rapid spread across the urban edge.",
-      src: "CBS News", url: "https://www.cbsnews.com/us/" },
+    { desk: "us", stamp: "Aug 24", lane: "right",
+      hed: "Person killed in a stabbing near Atlanta's Beltline trail",
+      dek: "The attack happened close to a heavily used stretch of the walking path.",
+      src: "Washington Examiner", url: "https://www.washingtonexaminer.com/news/crime/4697809/person-killed-stabbing-atlanta-beltline/" },
 
-    { desk: "us", stamp: "Recent",
-      hed: "Tropical Storm Moke threatens up to 15 inches of rain on Hawaii",
-      dek: "The Big Island is still recovering from Hurricane Lala; flooding is the main risk.",
-      src: "CBS News", url: "https://www.cbsnews.com/us/" },
+    { desk: "us", stamp: "Recent", lane: "right",
+      hed: "Talarico leads Paxton in the Texas Senate race, poll finds",
+      dek: "The survey gives the Democrat an edge over the state's attorney general.",
+      src: "Washington Examiner", url: "https://www.washingtonexaminer.com/news/campaigns/congressional/4673749/james-talarico-ken-paxton-texas-senate-race-poll/" },
 
-    { desk: "us", stamp: "Recent",
-      hed: "Canada announces retaliatory tariffs on U.S. goods",
-      dek: "Ottawa moved after trade talks with Washington broke down.",
-      src: "CBS News", url: "https://www.cbsnews.com/us/" },
+    { desk: "us", stamp: "Recent", lane: "right",
+      hed: "DSA-backed Donavan McKinney ousts Shri Thanedar in Michigan primary",
+      dek: "The result continues a run of democratic-socialist wins in Democratic primaries.",
+      src: "Washington Examiner", url: "https://www.washingtonexaminer.com/news/campaigns/congressional/4671653/mckinney-beats-thanedar/" },
 
-    { desk: "potus", stamp: "Recent",
-      hed: "Federal judge rules the 75-country visa ban illegal",
-      dek: "The court found the administration’s ban on visas for citizens of 75 countries violated anti-discrimination law.",
-      src: "NPR", url: "https://www.npr.org/sections/national/" },
+    { desk: "us", stamp: "Recent", lane: "right",
+      hed: "Survey: over 60% of New York democratic socialists are white",
+      dek: "The findings concern the demographic makeup of the city's DSA membership.",
+      src: "Washington Examiner", url: "https://www.washingtonexaminer.com/politics/4682617/new-york-socialist-white-survey/" },
 
-    { desk: "potus", stamp: "Recent",
-      hed: "Trump floats a ‘friendly takeover’ of Cuba through economic collapse",
-      dek: "The president framed it as an alternative to military intervention.",
-      src: "NBC News", url: "https://www.nbcnews.com/trump-administration" },
-
-    { desk: "potus", stamp: "Recent",
-      hed: "Trump criticises FBI Director Kash Patel over government-jet travel",
-      dek: "The complaints covered personal trips to Italy and time spent with the Olympic hockey team.",
-      src: "NBC News", url: "https://www.nbcnews.com/trump-administration" },
-
-    { desk: "potus", stamp: "Recent",
-      hed: "Surgeon general nominee Casey Means softens earlier positions at her hearing",
-      dek: "Means moderated previous statements on vaccines and birth control before the Senate.",
-      src: "NBC News", url: "https://www.nbcnews.com/trump-administration" },
-
-    { desk: "potus", stamp: "Recent",
-      hed: "Dr. Oz breaks with Trump on the MMR vaccine",
-      dek: "The CMS administrator said the shot is “not a lethal vaccine,” contradicting recent presidential comments.",
-      src: "CBS News", url: "https://www.cbsnews.com/us/" },
-
-    { desk: "potus", stamp: "Recent",
-      hed: "Army Secretary Dan Driscoll weighs resigning by year’s end",
-      dek: "Reported friction with Defense Secretary Pete Hegseth is behind the deliberations.",
-      src: "CBS News", url: "https://www.cbsnews.com/us/" },
-
-    { desk: "potus", stamp: "Recent",
-      hed: "Republican leaders defend the Iran strikes as lawmakers press for authorisation",
-      dek: "Members of both parties have called for a congressional vote on the war.",
-      src: "NBC News", url: "https://www.nbcnews.com/trump-administration" },
-
-    { desk: "potus", stamp: "Recent",
-      hed: "OpenAI signs a Pentagon partnership amid White House friction with Anthropic",
-      dek: "The deal follows public tension between the administration and the rival AI company.",
-      src: "NBC News", url: "https://www.nbcnews.com/trump-administration" },
-
-    { desk: "us", stamp: "Recent",
-      hed: "Bill Clinton testifies to Congress in the Epstein investigation",
-      dek: "It is the first testimony to Congress by a former president in more than 40 years.",
-      src: "NBC News", url: "https://www.nbcnews.com/trump-administration" },
-
-    { desk: "us", stamp: "Recent",
-      hed: "Former deputy convicted of killing Sonya Massey dies in prison",
-      dek: "Sean Grayson was serving a 20-year sentence for the fatal shooting in her Illinois home.",
-      src: "NPR", url: "https://www.npr.org/sections/national/" },
-
-    { desk: "us", stamp: "Recent",
-      hed: "Body camera footage raises doubts about a federal agent’s shooting in Memphis",
-      dek: "An attorney for the family of Jonah Neal, who was in mental health crisis, says the video suggests the shooting was unjustified.",
-      src: "NPR", url: "https://www.npr.org/sections/national/" },
-
-    { desk: "us", stamp: "Recent",
-      hed: "Residents across several states are disabling Flock licence-plate cameras",
-      dek: "Vandalism and blocking of the automated readers has spread as a protest against local surveillance contracts.",
-      src: "NPR", url: "https://www.npr.org/sections/national/" },
-
-    { desk: "us", stamp: "Recent",
-      hed: "Tupac Shakur murder trial hears the defendant’s nephew fired the fatal shots",
-      dek: "The testimony concerns the 1996 drive-by shooting in Las Vegas.",
-      src: "NPR", url: "https://www.npr.org/sections/national/" },
-
-    { desk: "us", stamp: "Recent",
-      hed: "Radiohead demands ICE pull their music from a recruitment video",
-      dek: "The band said the track was used without permission.",
-      src: "NBC News", url: "https://www.nbcnews.com/trump-administration" }
+    { desk: "us", stamp: "Recent", lane: "right",
+      hed: "Enes Kanter Freedom ejected from a WNBA game after a courtside confrontation",
+      dek: "The former NBA player and activist was removed following an incident at the court.",
+      src: "Washington Examiner", url: "https://www.washingtonexaminer.com/news/4697835/enes-kanter-freedom-ejected-wnba-game/" }
   ];
 
   const DESK_VAR = { us: "--desk-us", potus: "--desk-potus", iran: "--desk-iran" };
@@ -711,7 +803,10 @@
       <div>
         <h3 class="hed">${esc(it.hed)}</h3>
         <p class="dek">${esc(it.dek)}</p>
-        <a class="src" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">${esc(it.src)}</a>
+        <div class="srcline">
+          <a class="src" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">${esc(it.src)}</a>
+          <span class="lane" data-lane="${it.lane}">${it.lane === "right" ? "Center-right" : "Mainstream"}</span>
+        </div>
       </div>
     </article>`).join("");
 
