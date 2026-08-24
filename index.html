@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A terse three-desk news wire: U.S. national news, the Trump administration, and the war in Iran.">
+<meta name="color-scheme" content="light dark">
+<title>Filed Today</title>
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+
+<style>
+  :root {
+    --paper:      #F5F5F2;
+    --surface:    #FFFFFF;
+    --surface-2:  #ECEDE9;
+    --ink:        #16191B;
+    --ink-2:      #4A5257;
+    --ink-3:      #7C858A;
+    --rule:       #DCDED9;
+    --rule-hard:  #C4C7C1;
+    --accent:     #A96A14;
+    --accent-soft:#F0E3CE;
+    --desk-us:    #2F5D7C;
+    --desk-potus: #7A5B1F;
+    --desk-iran:  #9C3A2E;
+    --live:       #B0451F;
+
+    --f-head: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+    --f-body: "Newsreader", Georgia, "Times New Roman", serif;
+    --f-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+    --wrap: 1120px;
+  }
+
+  :root[data-theme="dark"] {
+    --paper:      #0E1113;
+    --surface:    #14181A;
+    --surface-2:  #1B2023;
+    --ink:        #E9EBE8;
+    --ink-2:      #A8B0B4;
+    --ink-3:      #788186;
+    --rule:       #262C30;
+    --rule-hard:  #38403F;
+    --accent:     #E0A33F;
+    --accent-soft:#38301E;
+    --desk-us:    #79ADD1;
+    --desk-potus: #D4A74E;
+    --desk-iran:  #E27E70;
+    --live:       #EE7A55;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper:      #0E1113;
+      --surface:    #14181A;
+      --surface-2:  #1B2023;
+      --ink:        #E9EBE8;
+      --ink-2:      #A8B0B4;
+      --ink-3:      #788186;
+      --rule:       #262C30;
+      --rule-hard:  #38403F;
+      --accent:     #E0A33F;
+      --accent-soft:#38301E;
+      --desk-us:    #79ADD1;
+      --desk-potus: #D4A74E;
+      --desk-iran:  #E27E70;
+      --live:       #EE7A55;
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--f-body);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* ---------- masthead ---------- */
+
+  .masthead {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule-hard);
+  }
+
+  .masthead-inner {
+    max-width: var(--wrap);
+    margin: 0 auto;
+    padding: 14px 24px 12px;
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .wordmark {
+    font-family: var(--f-head);
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+    margin: 0;
+    line-height: 1;
+  }
+
+  .wordmark span { color: var(--accent); }
+
+  .masthead-meta {
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-left: auto;
+  }
+
+  .pulse {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: var(--live);
+    margin-right: 7px;
+    vertical-align: 0px;
+    animation: blink 2.6s steps(1, end) infinite;
+  }
+
+  @keyframes blink { 0%, 60% { opacity: 1 } 61%, 100% { opacity: 0.25 } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pulse { animation: none; }
+  }
+
+  /* ---------- controls ---------- */
+
+  .controls {
+    max-width: var(--wrap);
+    margin: 0 auto;
+    padding: 16px 24px 0;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .desk-filters { display: flex; gap: 6px; flex-wrap: wrap; }
+
+  .chip {
+    font-family: var(--f-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 7px 11px;
+    border: 1px solid var(--rule-hard);
+    background: transparent;
+    color: var(--ink-2);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+  }
+
+  .chip:hover { border-color: var(--ink-3); color: var(--ink); }
+
+  .chip[aria-pressed="true"] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+
+  .chip .swatch {
+    width: 8px;
+    height: 8px;
+    flex: none;
+    background: currentColor;
+  }
+
+  .chip[data-desk="us"]    .swatch { background: var(--desk-us); }
+  .chip[data-desk="potus"] .swatch { background: var(--desk-potus); }
+  .chip[data-desk="iran"]  .swatch { background: var(--desk-iran); }
+
+  .chip .n { color: var(--ink-3); font-weight: 400; }
+  .chip[aria-pressed="true"] .n { color: var(--paper); opacity: 0.65; }
+
+  .search {
+    margin-left: auto;
+    font-family: var(--f-mono);
+    font-size: 12px;
+    padding: 8px 11px;
+    min-width: 200px;
+    flex: 0 1 240px;
+    border: 1px solid var(--rule-hard);
+    background: var(--surface);
+    color: var(--ink);
+  }
+
+  .search::placeholder { color: var(--ink-3); }
+
+  /* ---------- shell ---------- */
+
+  .shell {
+    max-width: var(--wrap);
+    margin: 0 auto;
+    padding: 22px 24px 72px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 44px;
+    align-items: start;
+  }
+
+  @media (max-width: 900px) {
+    .shell { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+  }
+
+  /* ---------- wire rows ---------- */
+
+  .wire { border-top: 2px solid var(--ink); }
+
+  .item {
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: 18px;
+    padding: 17px 0 18px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .item.is-hidden { display: none; }
+
+  .gutter {
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    color: var(--ink-3);
+    padding-top: 3px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    align-items: flex-start;
+  }
+
+  .stamp { font-weight: 600; color: var(--ink-2); text-transform: uppercase; }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .tag::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    flex: none;
+  }
+
+  .item[data-desk="us"]    .tag::before { background: var(--desk-us); }
+  .item[data-desk="potus"] .tag::before { background: var(--desk-potus); }
+  .item[data-desk="iran"]  .tag::before { background: var(--desk-iran); }
+
+  .item[data-desk="us"]    .tag { color: var(--desk-us); }
+  .item[data-desk="potus"] .tag { color: var(--desk-potus); }
+  .item[data-desk="iran"]  .tag { color: var(--desk-iran); }
+
+  .hed {
+    font-family: var(--f-head);
+    font-weight: 700;
+    font-size: 17px;
+    line-height: 1.24;
+    letter-spacing: -0.012em;
+    margin: 0 0 5px;
+    text-wrap: balance;
+    max-width: 62ch;
+  }
+
+  .dek {
+    margin: 0 0 9px;
+    font-size: 16px;
+    line-height: 1.45;
+    color: var(--ink-2);
+    max-width: 66ch;
+  }
+
+  .src {
+    font-family: var(--f-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule-hard);
+    padding-bottom: 1px;
+    transition: color 120ms ease, border-color 120ms ease;
+  }
+
+  .src:hover { color: var(--accent); border-color: var(--accent); }
+  .src::after { content: " \2197"; letter-spacing: 0; }
+
+  .lede .hed { font-size: 23px; font-weight: 800; letter-spacing: -0.022em; }
+  .lede .dek { font-size: 17px; }
+
+  @media (max-width: 620px) {
+    .item { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .gutter { flex-direction: row; align-items: center; gap: 12px; }
+    .lede .hed { font-size: 20px; }
+  }
+
+  .empty {
+    padding: 42px 0;
+    font-family: var(--f-mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  /* ---------- sidebar ---------- */
+
+  .rail { display: flex; flex-direction: column; gap: 32px; }
+
+  .rail h2 {
+    font-family: var(--f-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin: 0 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule-hard);
+  }
+
+  .timeline { list-style: none; margin: 0; padding: 0; }
+
+  .timeline li {
+    display: grid;
+    grid-template-columns: 58px minmax(0, 1fr);
+    gap: 12px;
+    padding: 0 0 15px;
+    position: relative;
+  }
+
+  .timeline li::before {
+    content: "";
+    position: absolute;
+    left: 62px;
+    top: 7px;
+    bottom: -1px;
+    width: 1px;
+    background: var(--rule);
+  }
+
+  .timeline li:last-child::before { display: none; }
+
+  .timeline .when {
+    font-family: var(--f-mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    text-align: right;
+    padding-top: 2px;
+  }
+
+  .timeline .what {
+    font-size: 14.5px;
+    line-height: 1.4;
+    color: var(--ink-2);
+    padding-left: 13px;
+    border-left: 0;
+    position: relative;
+  }
+
+  .timeline .what::before {
+    content: "";
+    position: absolute;
+    left: -3.5px;
+    top: 6px;
+    width: 7px;
+    height: 7px;
+    background: var(--desk-iran);
+  }
+
+  .gauge { display: flex; flex-direction: column; gap: 11px; }
+
+  .gauge-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+    align-items: center;
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+  }
+
+  .gauge-row b { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink); }
+
+  .bar { grid-column: 1 / -1; height: 4px; background: var(--surface-2); }
+  .bar i { display: block; height: 100%; }
+
+  .note {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--ink-3);
+    margin: 0;
+  }
+
+  .note strong { color: var(--ink-2); font-weight: 500; }
+
+  /* ---------- footer ---------- */
+
+  .colophon {
+    border-top: 1px solid var(--rule-hard);
+    background: var(--surface-2);
+  }
+
+  .colophon-inner {
+    max-width: var(--wrap);
+    margin: 0 auto;
+    padding: 26px 24px 40px;
+    font-family: var(--f-mono);
+    font-size: 11px;
+    line-height: 1.7;
+    letter-spacing: 0.03em;
+    color: var(--ink-3);
+    max-width: min(var(--wrap), 100%);
+  }
+
+  .colophon-inner p { margin: 0 0 8px; max-width: 80ch; }
+  .colophon-inner a { color: var(--ink-2); }
+</style>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <h1 class="wordmark">Filed<span>.</span>Today</h1>
+    <div class="masthead-meta">
+      <span><span class="pulse"></span>Wire open</span>
+      <span id="filed-stamp">Filed Mon 24 Aug 2026</span>
+      <span id="count-stamp">39 items</span>
+    </div>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="desk-filters" role="group" aria-label="Filter by desk">
+    <button class="chip" data-desk="all" aria-pressed="true">All desks <span class="n" data-count="all"></span></button>
+    <button class="chip" data-desk="us" aria-pressed="false"><span class="swatch"></span>U.S. <span class="n" data-count="us"></span></button>
+    <button class="chip" data-desk="potus" aria-pressed="false"><span class="swatch"></span>Trump <span class="n" data-count="potus"></span></button>
+    <button class="chip" data-desk="iran" aria-pressed="false"><span class="swatch"></span>Iran war <span class="n" data-count="iran"></span></button>
+  </div>
+  <input class="search" id="search" type="search" placeholder="Filter the wire…" aria-label="Filter the wire by keyword">
+</div>
+
+<main class="shell">
+  <div>
+    <div class="wire" id="wire"></div>
+    <p class="empty" id="empty" hidden>No items match that filter.</p>
+  </div>
+
+  <aside class="rail">
+    <section>
+      <h2>Iran war — how we got here</h2>
+      <ul class="timeline">
+        <li><span class="when">Feb 28</span><span class="what">U.S. strike operation opens the war.</span></li>
+        <li><span class="when">Mar 13</span><span class="what">Oil breaks $100 a barrel; 22+ commercial vessels attacked in the Gulf.</span></li>
+        <li><span class="when">Apr 8</span><span class="what">Pakistan brokers a ceasefire after 40 days of active fighting. CENTCOM reports 6,000+ targets struck inside Iran.</span></li>
+        <li><span class="when">Apr 13</span><span class="what">U.S. announces a naval blockade.</span></li>
+        <li><span class="when">Jul 14</span><span class="what">Blockade reimposed after a pause. Hormuz traffic down roughly 90%.</span></li>
+        <li><span class="when">Aug</span><span class="what">Fighting gives way to economic warfare and stalled Hormuz talks.</span></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Wire volume by desk</h2>
+      <div class="gauge" id="gauge"></div>
+    </section>
+
+    <section>
+      <h2>About this wire</h2>
+      <p class="note">Three standing beats — <strong>U.S. national</strong>, <strong>the Trump administration</strong>, and <strong>the war in Iran</strong>. Headline, one line, source. Rebuilt from live reporting each morning; the stamp in the masthead is the last time it was refiled.</p>
+    </section>
+  </aside>
+</main>
+
+<footer class="colophon">
+  <div class="colophon-inner">
+    <p>Filed.Today aggregates headlines from CNN, NPR, CBS News, NBC News, Al Jazeera, CNBC and GlobalSecurity.org. Every line links back to the original report — follow the link before relying on any item.</p>
+    <p>Dated stamps come from the source's own publication date. Items stamped <strong>RECENT</strong> were on the source's front page at filing time without a confirmed date.</p>
+    <p>Summaries are compressed to one line and necessarily lose nuance. This page is a starting point for reading, not a substitute for it.</p>
+  </div>
+</footer>
+
+<script>
+  const DESK_LABEL = { us: "U.S.", potus: "Trump", iran: "Iran war" };
+
+  const ITEMS = [
+    { desk: "iran", stamp: "Aug 24", lede: true,
+      hed: "U.S. set to unveil ‘economic D-Day’ sanctions on Iran",
+      dek: "Treasury Secretary Scott Bessent is expected to announce the package today, billed by the administration as the broadest coordinated economic isolation ever attempted against a single country.",
+      src: "CNN", url: "https://www.cnn.com/2026/08/24/world/live-news/iran-war-trump" },
+
+    { desk: "iran", stamp: "Aug 24",
+      hed: "Iran warns it may seize ships in the Strait of Hormuz",
+      dek: "Tehran signalled it could resume seizures of commercial vessels in response to the sanctions push, with Hormuz talks still deadlocked.",
+      src: "CNBC", url: "https://www.cnbc.com/2026/08/24/us-iran-war-trump-hormuz-bessent-economic-sanctions-.html" },
+
+    { desk: "potus", stamp: "Aug 23", lede: true,
+      hed: "Trump opens the Freedom 250 IndyCar race in Washington",
+      dek: "The street Grand Prix runs through central D.C. as part of the administration’s programme for the country’s 250th anniversary.",
+      src: "CNN", url: "https://www.cnn.com/2026/08/23/politics/live-news/trump-administration-freedom-250-race" },
+
+    { desk: "iran", stamp: "Aug 23",
+      hed: "Bessent promises an ‘economic D-Day’ against Tehran",
+      dek: "The Treasury secretary threatened secondary sanctions on any country still trading with Iran, promising “the greatest coordinated economic isolation in the history of the world.”",
+      src: "CNN", url: "https://www.cnn.com/2026/08/23/world/live-news/iran-war-trump" },
+
+    { desk: "iran", stamp: "Aug 22",
+      hed: "Tehran calls the coming sanctions a ‘declaration of war on all nations’",
+      dek: "Iranian officials argued the secondary-sanctions threat targets third countries as much as Iran itself.",
+      src: "Al Jazeera", url: "https://www.aljazeera.com/news/liveblog/2026/8/22/iran-war-live-trump-says-tehran-not-ready-to-make-right-deal-to-end-war" },
+
+    { desk: "iran", stamp: "Aug 22",
+      hed: "Iranian military leader vows Tehran ‘will not submit’",
+      dek: "The statement came as Washington finalised the economic squeeze and Trump said Iran was not ready to make the right deal.",
+      src: "CNN", url: "https://www.cnn.com/2026/08/22/world/live-news/iran-war-trump" },
+
+    { desk: "potus", stamp: "Aug 21", lede: true,
+      hed: "Supreme Court lets the $300M White House ballroom go ahead",
+      dek: "The justices stayed a lower-court injunction sought by the National Trust for Historic Preservation, which argued Congress must authorise changes to the former East Wing.",
+      src: "NPR", url: "https://www.npr.org/2026/08/21/nx-s1-5935417/supreme-court-allows-trumps-ballroom-construction-to-continue-for-now" },
+
+    { desk: "iran", stamp: "Aug 21", lede: true,
+      hed: "Iran says the pivot to economic warfare proves the U.S. failed militarily",
+      dek: "Parliament speaker Mohammad Baqer Ghalibaf said Washington “cannot handle Iran in the field of a hard military war”; Beijing separately warned that “sanctions and pressure tactics are not the solution.”",
+      src: "NPR", url: "https://www.npr.org/2026/08/21/nx-s1-5940610/iran-us-threat-economic-warfare" },
+
+    { desk: "potus", stamp: "Aug 21",
+      hed: "Trump promises ‘the most crushing economic operation ever taken against any country’",
+      dek: "The Truth Social post preceded the Treasury’s sanctions rollout by three days.",
+      src: "NPR", url: "https://www.npr.org/2026/08/21/nx-s1-5940610/iran-us-threat-economic-warfare" },
+
+    { desk: "iran", stamp: "Aug 20",
+      hed: "New U.S. sanctions hit Hezbollah as pressure on Iran widens",
+      dek: "The designations landed alongside warnings of far broader measures against Tehran’s remaining trade partners.",
+      src: "CNN", url: "https://www.cnn.com/2026/08/20/world/live-news/iran-war-trump" },
+
+    { desk: "iran", stamp: "Aug 18",
+      hed: "Trump says no talks are underway with Iran as UAE detects a ‘missile threat’",
+      dek: "The president ruled out active negotiations days after Gulf mediators had signalled progress.",
+      src: "CNN", url: "https://www.cnn.com/2026/08/18/world/live-news/iran-war-trump" },
+
+    { desk: "iran", stamp: "Aug 16",
+      hed: "Kushner meets regional leaders as multiple Middle East conflicts continue",
+      dek: "The shuttle diplomacy ran in parallel with the official U.S. track through Pakistan, Qatar and Oman.",
+      src: "CNN", url: "https://www.cnn.com/2026/08/16/world/live-news/iran-war-trump" },
+
+    { desk: "iran", stamp: "Aug 12",
+      hed: "Oil rises as fresh attacks dent hopes of reopening Hormuz",
+      dek: "Traders had priced in a partial reopening; strikes on shipping pushed crude back up.",
+      src: "Al Jazeera", url: "https://www.aljazeera.com/economy/2026/8/12/oil-prices-rise-as-attacks-dent-hopes-for-strait-of-hormuz-reopening" },
+
+    { desk: "iran", stamp: "Aug 11",
+      hed: "Hormuz deadlock leaves oil forecasts wide open",
+      dek: "Analysts said prospects for an imminent deal to reopen the strait had faded, with a wide band of price outcomes still live.",
+      src: "CNBC", url: "https://www.cnbc.com/2026/08/11/hormuz-oil-prices-us-iran.html" },
+
+    { desk: "iran", stamp: "Aug 10",
+      hed: "Oil climbs as Iranian demands cloud the Hormuz outlook",
+      dek: "Tehran attached conditions to reopening the strait that Washington has so far rejected.",
+      src: "Al Jazeera", url: "https://www.aljazeera.com/economy/2026/8/10/oil-prices-climb-as-iranian-demands-cloud-outlook-for-strait-of-hormuz" },
+
+    { desk: "iran", stamp: "Aug 4",
+      hed: "Iran continues Hormuz talks with Oman as the U.S. signals optimism",
+      dek: "The Omani channel was the most active of the three mediation tracks at the start of the month.",
+      src: "CNN", url: "https://www.cnn.com/2026/08/04/world/live-news/iran-war-trump" },
+
+    { desk: "us", stamp: "Recent", lede: true,
+      hed: "National Guard deployment in Washington enters its second year",
+      dek: "Guard members told NPR they have growing concerns about an open-ended domestic mission with no stated end date.",
+      src: "NPR", url: "https://www.npr.org/sections/national/" },
+
+    { desk: "us", stamp: "Recent",
+      hed: "Thousands in northwest Indiana still without power two weeks after deadly storms",
+      dek: "The Aug. 11 storm system killed at least seven people; restoration in Gary has lagged the rest of the region.",
+      src: "NPR", url: "https://www.npr.org/sections/national/" },
+
+    { desk: "us", stamp: "Recent",
+      hed: "Fast-moving Hawk Fire forces thousands to evacuate near Reno",
+      dek: "Strong winds and dry fuels drove rapid spread across the urban edge.",
+      src: "CBS News", url: "https://www.cbsnews.com/us/" },
+
+    { desk: "us", stamp: "Recent",
+      hed: "Tropical Storm Moke threatens up to 15 inches of rain on Hawaii",
+      dek: "The Big Island is still recovering from Hurricane Lala; flooding is the main risk.",
+      src: "CBS News", url: "https://www.cbsnews.com/us/" },
+
+    { desk: "us", stamp: "Recent",
+      hed: "Canada announces retaliatory tariffs on U.S. goods",
+      dek: "Ottawa moved after trade talks with Washington broke down.",
+      src: "CBS News", url: "https://www.cbsnews.com/us/" },
+
+    { desk: "potus", stamp: "Recent",
+      hed: "Federal judge rules the 75-country visa ban illegal",
+      dek: "The court found the administration’s ban on visas for citizens of 75 countries violated anti-discrimination law.",
+      src: "NPR", url: "https://www.npr.org/sections/national/" },
+
+    { desk: "potus", stamp: "Recent",
+      hed: "Trump floats a ‘friendly takeover’ of Cuba through economic collapse",
+      dek: "The president framed it as an alternative to military intervention.",
+      src: "NBC News", url: "https://www.nbcnews.com/trump-administration" },
+
+    { desk: "potus", stamp: "Recent",
+      hed: "Trump criticises FBI Director Kash Patel over government-jet travel",
+      dek: "The complaints covered personal trips to Italy and time spent with the Olympic hockey team.",
+      src: "NBC News", url: "https://www.nbcnews.com/trump-administration" },
+
+    { desk: "potus", stamp: "Recent",
+      hed: "Surgeon general nominee Casey Means softens earlier positions at her hearing",
+      dek: "Means moderated previous statements on vaccines and birth control before the Senate.",
+      src: "NBC News", url: "https://www.nbcnews.com/trump-administration" },
+
+    { desk: "potus", stamp: "Recent",
+      hed: "Dr. Oz breaks with Trump on the MMR vaccine",
+      dek: "The CMS administrator said the shot is “not a lethal vaccine,” contradicting recent presidential comments.",
+      src: "CBS News", url: "https://www.cbsnews.com/us/" },
+
+    { desk: "potus", stamp: "Recent",
+      hed: "Army Secretary Dan Driscoll weighs resigning by year’s end",
+      dek: "Reported friction with Defense Secretary Pete Hegseth is behind the deliberations.",
+      src: "CBS News", url: "https://www.cbsnews.com/us/" },
+
+    { desk: "potus", stamp: "Recent",
+      hed: "Republican leaders defend the Iran strikes as lawmakers press for authorisation",
+      dek: "Members of both parties have called for a congressional vote on the war.",
+      src: "NBC News", url: "https://www.nbcnews.com/trump-administration" },
+
+    { desk: "potus", stamp: "Recent",
+      hed: "OpenAI signs a Pentagon partnership amid White House friction with Anthropic",
+      dek: "The deal follows public tension between the administration and the rival AI company.",
+      src: "NBC News", url: "https://www.nbcnews.com/trump-administration" },
+
+    { desk: "us", stamp: "Recent",
+      hed: "Bill Clinton testifies to Congress in the Epstein investigation",
+      dek: "It is the first testimony to Congress by a former president in more than 40 years.",
+      src: "NBC News", url: "https://www.nbcnews.com/trump-administration" },
+
+    { desk: "us", stamp: "Recent",
+      hed: "Former deputy convicted of killing Sonya Massey dies in prison",
+      dek: "Sean Grayson was serving a 20-year sentence for the fatal shooting in her Illinois home.",
+      src: "NPR", url: "https://www.npr.org/sections/national/" },
+
+    { desk: "us", stamp: "Recent",
+      hed: "Body camera footage raises doubts about a federal agent’s shooting in Memphis",
+      dek: "An attorney for the family of Jonah Neal, who was in mental health crisis, says the video suggests the shooting was unjustified.",
+      src: "NPR", url: "https://www.npr.org/sections/national/" },
+
+    { desk: "us", stamp: "Recent",
+      hed: "Residents across several states are disabling Flock licence-plate cameras",
+      dek: "Vandalism and blocking of the automated readers has spread as a protest against local surveillance contracts.",
+      src: "NPR", url: "https://www.npr.org/sections/national/" },
+
+    { desk: "us", stamp: "Recent",
+      hed: "Tupac Shakur murder trial hears the defendant’s nephew fired the fatal shots",
+      dek: "The testimony concerns the 1996 drive-by shooting in Las Vegas.",
+      src: "NPR", url: "https://www.npr.org/sections/national/" },
+
+    { desk: "us", stamp: "Recent",
+      hed: "Radiohead demands ICE pull their music from a recruitment video",
+      dek: "The band said the track was used without permission.",
+      src: "NBC News", url: "https://www.nbcnews.com/trump-administration" }
+  ];
+
+  const DESK_VAR = { us: "--desk-us", potus: "--desk-potus", iran: "--desk-iran" };
+
+  const wire = document.getElementById("wire");
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  wire.innerHTML = ITEMS.map((it) => `
+    <article class="item${it.lede ? " lede" : ""}" data-desk="${it.desk}" data-text="${esc((it.hed + " " + it.dek + " " + it.src + " " + DESK_LABEL[it.desk]).toLowerCase())}">
+      <div class="gutter">
+        <span class="stamp">${esc(it.stamp)}</span>
+        <span class="tag">${esc(DESK_LABEL[it.desk])}</span>
+      </div>
+      <div>
+        <h3 class="hed">${esc(it.hed)}</h3>
+        <p class="dek">${esc(it.dek)}</p>
+        <a class="src" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">${esc(it.src)}</a>
+      </div>
+    </article>`).join("");
+
+  // Desk counts + volume gauge
+  const counts = ITEMS.reduce((a, i) => (a[i.desk] = (a[i.desk] || 0) + 1, a), {});
+  const total = ITEMS.length;
+  document.querySelectorAll("[data-count]").forEach((el) => {
+    const k = el.dataset.count;
+    el.textContent = k === "all" ? total : (counts[k] || 0);
+  });
+  document.getElementById("count-stamp").textContent = total + " items";
+
+  document.getElementById("gauge").innerHTML = ["iran", "potus", "us"].map((k) => {
+    const n = counts[k] || 0;
+    return `<div class="gauge-row">
+        <span>${DESK_LABEL[k]}</span><b>${n}</b>
+        <span class="bar"><i style="width:${Math.round((n / total) * 100)}%;background:var(${DESK_VAR[k]})"></i></span>
+      </div>`;
+  }).join("");
+
+  // Filtering
+  const chips = [...document.querySelectorAll(".chip")];
+  const search = document.getElementById("search");
+  const empty = document.getElementById("empty");
+  let desk = "all";
+
+  try {
+    const saved = localStorage.getItem("filed.desk");
+    if (saved && chips.some((c) => c.dataset.desk === saved)) desk = saved;
+  } catch (e) { /* storage unavailable */ }
+
+  function apply() {
+    const q = search.value.trim().toLowerCase();
+    let shown = 0;
+    document.querySelectorAll(".item").forEach((el) => {
+      const ok = (desk === "all" || el.dataset.desk === desk) && (!q || el.dataset.text.includes(q));
+      el.classList.toggle("is-hidden", !ok);
+      if (ok) shown++;
+    });
+    empty.hidden = shown > 0;
+    chips.forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.desk === desk)));
+    document.getElementById("count-stamp").textContent =
+      shown === total ? total + " items" : shown + " of " + total + " items";
+  }
+
+  chips.forEach((c) => c.addEventListener("click", () => {
+    desk = c.dataset.desk;
+    try { localStorage.setItem("filed.desk", desk); } catch (e) { /* storage unavailable */ }
+    apply();
+  }));
+
+  search.addEventListener("input", apply);
+  apply();
+</script>
+
+</body>
+</html>
